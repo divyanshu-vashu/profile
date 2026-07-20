@@ -86,6 +86,7 @@ export interface BlogPost {
   icon?: string;
   content: string;
   isSeries?: boolean;
+  thumbnail?: string;
 }
 
 export async function getAllBlogs(): Promise<BlogPost[]> {
@@ -116,6 +117,7 @@ export async function getAllBlogs(): Promise<BlogPost[]> {
             featured: !!frontmatter.featured,
             icon: frontmatter.icon,
             content,
+            thumbnail: frontmatter.thumbnail || "",
           });
         }
       }

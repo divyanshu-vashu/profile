@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Search, Plus, ArrowRight, X, PlayCircle, Layers, Palette, GraduationCap, Code } from "lucide-react";
+import Link from "next/link";
 import { BlogItem } from "../types";
 
 export default function BlogView() {
@@ -120,12 +121,21 @@ export default function BlogView() {
             <p className="text-white/80 text-sm md:text-base leading-relaxed">
               {featuredPost.description}
             </p>
-            <button
-              onClick={() => setSelectedPost(featuredPost)}
-              className="bg-white text-neutral-900 font-semibold px-6 py-2.5 rounded-full text-xs hover:bg-white/90 active:scale-95 transition-all shadow-md inline-flex items-center gap-2"
-            >
-              Read Article &rarr;
-            </button>
+            {featuredPost.slug ? (
+              <Link
+                href={`/blog/${featuredPost.slug}`}
+                className="bg-white text-neutral-900 font-semibold px-6 py-2.5 rounded-full text-xs hover:bg-white/90 active:scale-95 transition-all shadow-md inline-flex items-center gap-2"
+              >
+                Read Article &rarr;
+              </Link>
+            ) : (
+              <button
+                onClick={() => setSelectedPost(featuredPost)}
+                className="bg-white text-neutral-900 font-semibold px-6 py-2.5 rounded-full text-xs hover:bg-white/90 active:scale-95 transition-all shadow-md inline-flex items-center gap-2"
+              >
+                Read Article &rarr;
+              </button>
+            )}
           </div>
 
           {/* Interactive Playlist Wallpaper Floating Box */}
@@ -181,8 +191,16 @@ export default function BlogView() {
               className="flex items-center justify-between p-5 bg-white border border-neutral-200/80 rounded-[20px] hover:border-neutral-300 transition-all text-left group shadow-sm"
             >
               <div className="flex items-center gap-4 min-w-0 pr-4">
-                <div className="w-11 h-11 rounded-2xl bg-neutral-50 border border-neutral-200 flex items-center justify-center shrink-0">
-                  {getBlogIcon(post.icon)}
+                <div className="w-11 h-11 rounded-2xl bg-neutral-50 border border-neutral-200 overflow-hidden flex items-center justify-center shrink-0">
+                  {post.thumbnail ? (
+                    <img
+                      src={post.thumbnail}
+                      alt={post.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                  ) : (
+                    getBlogIcon(post.icon)
+                  )}
                 </div>
                 <div className="min-w-0">
                   <h4 className="font-semibold text-neutral-800 truncate text-[15px] group-hover:text-black">
@@ -235,13 +253,37 @@ export default function BlogView() {
                   <X className="w-5 h-5" />
                 </button>
               </div>
+              {selectedPost.thumbnail && (
+                <div className="mt-4 overflow-hidden rounded-xl border border-neutral-200/80 shadow-sm aspect-video">
+                  <img
+                    src={selectedPost.thumbnail}
+                    alt={selectedPost.title}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              )}
 
               <div className="mt-4 text-sm text-neutral-600 leading-relaxed font-body-sm space-y-3">
                 <p>{selectedPost.description}</p>
-                <div className="bg-neutral-50 rounded-xl p-4 border border-neutral-100 text-xs text-neutral-500 mt-2">
-                  This blog post has been generated dynamically from the Markdown storage workspace. Full compilation parses the contents statically at route:
-                  <code className="block mt-1 font-mono text-[10px] text-indigo-600">/blog/{selectedPost.title.toLowerCase().replace(/\s+/g, '-')}</code>
-                </div>
+                {selectedPost.slug && (
+                  <div className="bg-neutral-50 rounded-xl p-4 border border-neutral-100 text-xs text-neutral-500 mt-2 flex flex-col gap-2">
+                    <div>
+                      This blog post has been generated dynamically from the Markdown storage workspace. Full compilation parses the contents statically at route:
+                      <Link
+                        href={`/blog/${selectedPost.slug}`}
+                        className="block mt-1 font-mono text-[10px] text-indigo-600 hover:underline"
+                      >
+                        /blog/{selectedPost.slug}
+                      </Link>
+                    </div>
+                    <Link
+                      href={`/blog/${selectedPost.slug}`}
+                      className="inline-flex items-center justify-center bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 px-4 rounded-lg text-xs transition-colors mt-1 self-start"
+                    >
+                      Read Full Post &rarr;
+                    </Link>
+                  </div>
+                )}
               </div>
             </motion.div>
           </div>

@@ -2,6 +2,7 @@ import React from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeRaw from "rehype-raw";
+import Mermaid from "./Mermaid";
 
 interface MarkdownProps {
   text: string;
@@ -112,6 +113,13 @@ export default function Markdown({ text }: MarkdownProps) {
         ),
         code: ({ children, className, ...props }) => {
           const isInline = !className;
+          const match = /language-(\w+)/.exec(className || "");
+          const isMermaid = match && match[1] === "mermaid";
+
+          if (isMermaid) {
+            return <Mermaid chart={String(children)} />;
+          }
+
           return isInline ? (
             <code className="bg-neutral-150 dark:bg-neutral-800 px-1.5 py-0.5 rounded font-mono text-xs text-rose-600 dark:text-rose-450" {...props}>
               {children}

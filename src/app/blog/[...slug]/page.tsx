@@ -1,6 +1,7 @@
 import { getBlogPost, getAllBlogs } from "@/lib/content-loader";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import Markdown from "@/components/Markdown";
 
 interface PageProps {
   params: Promise<{
@@ -36,9 +37,18 @@ export default async function BlogPostPage({ params }: PageProps) {
       </div>
       <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">{post.title}</h1>
       <p className="text-lg text-neutral-500 mb-8 italic">{post.description}</p>
+      {post.thumbnail && (
+        <div className="mb-8 overflow-hidden rounded-[20px] border border-neutral-200/85 shadow-sm">
+          <img
+            src={post.thumbnail}
+            alt={post.title}
+            className="w-full h-auto object-cover max-h-[400px] hover:scale-[1.01] transition-transform duration-500"
+          />
+        </div>
+      )}
       <div className="border-t border-neutral-100 pt-8 prose prose-neutral max-w-none">
-        <div className="whitespace-pre-wrap leading-relaxed text-neutral-700 text-base md:text-lg">
-          {post.content}
+        <div className="leading-relaxed text-neutral-750 text-base md:text-lg">
+          <Markdown text={post.content} />
         </div>
       </div>
       {post.tags && post.tags.length > 0 && (

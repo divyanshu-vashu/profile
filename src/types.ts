@@ -23,6 +23,8 @@ export interface BlogItem {
   tag?: string;
   isNew?: boolean;
   icon?: string;
+  thumbnail?: string;
+  slug?: string;
 }
 
 export interface RecommendationItem {

@@ -12,6 +12,8 @@ export async function GET() {
       updatedText: b.updatedText,
       featured: b.featured,
       icon: b.icon || "code",
+      thumbnail: b.thumbnail,
+      slug: b.slug,
     }));
     return NextResponse.json(formatted);
   } catch (e) {
