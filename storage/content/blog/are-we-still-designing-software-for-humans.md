@@ -7,7 +7,7 @@ tags: ["AI Engineering", "System Design", "Agents", "MCP", "Software Architectur
 date: "2026-08-04"
 featured: true
 icon: "cpu"
-thumbnail: /assets/media/monitoring.png
+thumbnail: /assets/media/tt.png
 slug: "are-we-still-designing-software-for-humans"
 ---
 
