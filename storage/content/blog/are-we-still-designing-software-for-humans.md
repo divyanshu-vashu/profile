@@ -33,29 +33,7 @@ This piece is about what happens when you stop doing that. Not "adding AI featur
 
 ---
 
-## 2. Two Operators, Two Different Needs
-
-It helps to be explicit about what each operator actually requires from software, because the two lists barely overlap.
-
-**What humans need:**
-- Visual affordances (buttons, icons, layout) that make actions discoverable
-- Predictable, forgiving interaction — a wrong click can be undone
-- Interfaces that tolerate ambiguity ("I'll figure out what I meant to click")
-- A narrow, curated set of options at any given moment (you can't render 400 buttons on a screen)
-
-**What an AI needs:**
-- Structured, machine-readable state — not pixels to be interpreted
-- Deterministic, callable actions with clear inputs/outputs
-- Composability — the ability to chain small capabilities into a larger outcome
-- Context and memory that persist across interactions, not a UI that resets to zero every session
-
-These aren't just different — they're close to opposite. A UI optimized for glanceable human comprehension is, from a machine's perspective, an obstacle: it has to be visually parsed, guessed at, and clicked through with brittle automation.
-
-This is why most "AI-enabled" software today is a patch, not a redesign. A chatbot bolted onto an existing UI. An RPA script that clicks buttons the way a human would, screenshot by screenshot. These approaches let an AI *operate a human interface* — they don't rebuild the interface for an AI operator. And patches break in exactly the ways you'd expect.
-
----
-
-## 3. What Breaks When AI Operates Human-First Software
+## 2. What Breaks When AI Operates Human-First Software
 
 Take a concrete example: a rule in a MacroDroid- or Tasker-style automation tool.
 
@@ -86,7 +64,7 @@ The fix isn't a smarter rule engine. It's a different relationship between inten
 
 ---
 
-## 4. Designing Software an AI Can Actually Operate
+## 3. Designing Software an AI Can Actually Operate
 
 The shift is this: **intent becomes the interface, not a form, not a menu, not a fixed API call.**
 
@@ -126,7 +104,7 @@ That's a genuine inversion of how software has been built since the beginning. I
 
 ---
 
-## 5. The Runtime Underneath: What This Actually Requires
+## 4. The Runtime Underneath: What This Actually Requires
 
 Saying "the AI figures it out at runtime" is easy. Building a runtime that can actually do that reliably requires several subsystems working together. Here's the full architecture.
 
@@ -178,7 +156,7 @@ flowchart TB
 
 Three of these subsystems carry most of the weight. Worth going deeper on each.
 
-### 5.1 Memory: state that outlives the conversation
+### 4.1 Memory: state that outlives the conversation
 
 A single vector database is not memory — it's search. Real memory needs to distinguish between different *kinds* of knowledge, because they decay, update, and get queried differently:
 
@@ -200,7 +178,7 @@ flowchart LR
 
 The part that's easy to underestimate: **the system also has to decide what to forget or demote.** Without decay and consolidation, memory becomes an unbounded log that's expensive to search and increasingly irrelevant. Intelligent memory isn't "store everything" — it's a continuous judgment call about what's still load-bearing.
 
-### 5.2 Capabilities: tools as installable, discoverable drivers
+### 4.2 Capabilities: tools as installable, discoverable drivers
 
 If memory is what the system *knows*, capabilities are what it can *do*. Rather than hardcoding every third-party integration into the application binary, capabilities are exposed through a registry — conceptually similar to device drivers in a traditional OS, or apps in a store.
 
@@ -218,7 +196,7 @@ flowchart TD
 
 The practical benefit: adding a new capability doesn't require shipping a new app version. It requires registering a new tool in the capability layer — closer to installing an app than deploying code.
 
-### 5.3 Loop Engineering: the execution model
+### 4.3 Loop Engineering: the execution model
 
 This is the part that's easiest to hand-wave and most important to get precise about, because "the AI figures it out" only works if there's a well-defined control loop underneath it.
 
@@ -256,7 +234,7 @@ This is what makes the system durable in a way rule-based automation never was. 
 
 ---
 
-## 6. Where Humans Still Belong
+## 5. Where Humans Still Belong
 
 None of this is an argument for full autonomy everywhere. The more capable the runtime becomes at synthesizing its own execution paths, the more deliberate the boundaries need to be — because the system can now take actions a human never explicitly approved step-by-step.
 
@@ -279,7 +257,7 @@ Trust isn't something you retrofit once the system is capable enough to worry ab
 
 ---
 
-## 7. What This Means for How We Build Software Going Forward
+## 6. What This Means for How We Build Software Going Forward
 
 Pulling this together, a few practical implications for teams thinking about this shift:
 
@@ -292,7 +270,7 @@ And the open problems are real, not hand-waved: reliability of self-healing loop
 
 ---
 
-## 8. Closing Thought
+## 7. Closing Thought
 
 We spent decades writing software that tells computers exactly what to do, one explicit instruction at a time. The interfaces, the buttons, the workflows — all of it was scaffolding built for a human to navigate a fixed set of possibilities.
 
